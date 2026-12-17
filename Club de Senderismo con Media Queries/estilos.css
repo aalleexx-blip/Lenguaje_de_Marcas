@@ -1,0 +1,305 @@
+*{
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #e9efe9;
+    color: #222;
+    margin: 0;
+    padding: 0;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #2f5d46;
+    color: white;
+    text-align: center;
+    padding: 25px 85px 25px 15px;
+    position: relative;
+}
+
+header h1 {
+    margin: 0;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+}
+
+header p {
+    margin: 10px 0 0 0;
+}
+
+.sello {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 64px;
+    height: 64px;
+    background-color: #f08a24;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.75rem;
+}
+
+nav {
+    background-color: #2f5d46;
+    padding: 10px 0;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+nav li {
+    width: 100%;
+}
+
+nav a {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 6px 0;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #f08a24;
+}
+
+section {
+    padding: 20px;
+}
+
+section h2 {
+    color: #2f5d46;
+    border-bottom: 2px solid #e9efe9;
+    padding-bottom: 5px;
+}
+
+#rutas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+#rutas h2 {
+    grid-column: 1 / -1;
+}
+
+.tarjeta {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.foto-verde, .foto-azul, .foto-amarilla {
+    height: 140px;
+    width: 100%;
+    position: relative;
+}
+
+.foto-verde { background-color: #8fb996; }
+.foto-azul { background-color: #a7c5d9; }
+.foto-amarilla { background-color: #e5c07b; }
+
+.etiqueta {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #f08a24;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-weight: bold;
+}
+
+.tarjeta h3 {
+    margin: 15px 15px 5px 15px;
+    color: #2f5d46;
+}
+
+.tarjeta p {
+    margin: 0 15px 15px 15px;
+    color: #555;
+}
+
+.galeria-contenedor {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.polaroid {
+    aspect-ratio: 4 / 3;
+    background: white;
+    border: 6px solid white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.polaroid .foto-verde,
+.polaroid .foto-azul,
+.polaroid .foto-amarilla {
+    height: 100%;
+}
+
+.polaroid .pie {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(47, 93, 70, 0.8);
+    color: white;
+    margin: 0;
+    padding: 8px;
+}
+
+.caja-opiniones {
+    height: 170px;
+    overflow-y: scroll;
+    border: 1px solid #ccc;
+    background: #fff;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+
+.caja-opiniones p {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+    margin: 0;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #2f5d46;
+    color: white;
+    margin-top: 40px;
+}
+
+.btn-subir {
+    position: fixed;
+    bottom: 12px;
+    right: 12px;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f08a24;
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    z-index: 2000;
+}
+
+/* Tablet (desde 768px) */
+@media (min-width: 768px) {
+    header {
+        padding: 30px 110px;
+    }
+
+    .sello {
+        top: 16px;
+        right: 16px;
+        width: 84px;
+        height: 84px;
+        font-size: 0.9rem;
+    }
+
+    nav {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    nav ul {
+        flex-direction: row;
+        justify-content: center;
+        gap: 25px;
+    }
+
+    nav li {
+        width: auto;
+    }
+
+    nav a {
+        padding: 0;
+    }
+
+    section {
+        padding: 20px 40px;
+    }
+
+    #rutas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .galeria-contenedor {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .caja-opiniones {
+        height: auto;
+        overflow-y: visible;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .btn-subir {
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
+@media (min-width: 992px) {
+    #rutas {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .tarjeta.central {
+        position: relative;
+        top: -12px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .galeria-contenedor {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .caja-opiniones {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 992px) and (hover: hover) {
+    .polaroid:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 18px rgba(0, 0, 0, 0.3);
+    }
+}
